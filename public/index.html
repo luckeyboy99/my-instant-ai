@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instant AI Content Generator — Free & No Login</title>
+    <meta name="description" content="Generate Instagram bios, optimize resumes, and write leave letters instantly with AI. Free, no login, no limits.">
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-bolt text-amber-400 text-2xl animate-pulse"></i>
+                <span class="text-xl font-black tracking-wider bg-gradient-to-r from-amber-400 to-orange-500 bg-clip-text text-transparent">INSTANT.AI</span>
+            </div>
+            <div class="flex items-center space-x-2 bg-slate-800/80 px-3 py-1.5 rounded-full border border-slate-700 text-xs text-slate-300">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-ping"></span>
+                <span>3 Free Tools • No Login • No Limits</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-4xl mx-auto px-4 py-12 flex-grow w-full">
+        <!-- Hero Section -->
+        <div class="text-center mb-10">
+            <h1 class="text-3xl md:text-5xl font-extrabold mb-4 bg-gradient-to-r from-white via-slate-200 to-slate-400 bg-clip-text text-transparent">
+                Create Content in One Click
+            </h1>
+            <p class="text-slate-400 max-w-xl mx-auto text-sm md:text-base">
+                Stop wasting time. Choose a tool below, fill in the details, and let our ultra-fast AI do the magic instantly.
+            </p>
+        </div>
+
+        <!-- Tool Selection Tabs -->
+        <div class="grid grid-cols-3 gap-2 bg-slate-800/50 p-1.5 rounded-xl border border-slate-800 mb-8">
+            <button onclick="switchTool('bio')" id="tab-bio" class="tab-btn py-3 rounded-lg text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer bg-amber-500 text-slate-950 shadow-lg font-bold">
+                <i class="fa-brands fa-instagram text-base"></i>
+                <span>Insta Bio</span>
+            </button>
+            <button onclick="switchTool('resume')" id="tab-resume" class="tab-btn py-3 rounded-lg text-sm font-semibold text-slate-400 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer">
+                <i class="fa-solid fa-file-pen text-base"></i>
+                <span>Resume Fixer</span>
+            </button>
+            <button onclick="switchTool('leave')" id="tab-leave" class="tab-btn py-3 rounded-lg text-sm font-semibold text-slate-400 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer">
+                <i class="fa-solid fa-envelope-open-text text-base"></i>
+                <span>Leave Letter</span>
+            </button>
+        </div>
+
+        <!-- Working Area (Input & Output Box) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
+            
+            <!-- Left Side: Inputs -->
+            <div class="bg-slate-800/40 border border-slate-800 rounded-2xl p-6 shadow-xl backdrop-blur-sm">
+                <h3 class="text-lg font-bold mb-4 flex items-center gap-2 text-amber-400">
+                    <i class="fa-solid fa-sliders text-sm"></i> Customize Input
+                </h3>
+                
+                <!-- 1. Instagram Bio Inputs -->
+                <div id="tool-bio-inputs" class="tool-input-group space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">What do you do? (Keywords)</label>
+                        <textarea id="bio-keywords" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 placeholder-slate-500 resize-none" placeholder="e.g. Stock trader, fitness freak, loves photography, Jaipur based"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Select Bio Tone</label>
+                        <select id="bio-tone" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 cursor-pointer">
+                            <option value="cool">😎 Cool & Attitude</option>
+                            <option value="aesthetic">✨ Aesthetic & Minimalist</option>
+                            <option value="professional">💼 Professional / Business</option>
+                            <option value="funny">😂 Funny / Witty</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 2. Resume Fixer Inputs (Hidden by default) -->
+                <div id="tool-resume-inputs" class="tool-input-group space-y-4 hidden">
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Target Job Role</label>
+                        <input id="resume-role" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 placeholder-slate-500" placeholder="e.g. Sales Executive, Data Entry Intern">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Paste Your Weak Resume Line</label>
+                        <textarea id="resume-text" rows="3" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 placeholder-slate-500 resize-none" placeholder="e.g. I handled a team of 4 people and managed daily sales reports."></textarea>
+                    </div>
+                </div>
+
+                <!-- 3. Leave Letter Inputs (Hidden by default) -->
+                <div id="tool-leave-inputs" class="tool-input-group space-y-4 hidden">
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Leave From</label>
+                            <input id="leave-from" type="date" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 cursor-pointer text-slate-300">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Leave Till</label>
+                            <input id="leave-to" type="date" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 cursor-pointer text-slate-300">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Reason for Leave</label>
+                        <select id="leave-reason" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 cursor-pointer mb-3">
+                            <option value="sick">Sick Leave (Fever/Unwell)</option>
+                            <option value="urgent">Urgent Personal Work</option>
+                            <option value="family">Family Function / Marriage</option>
+                        </select>
+                        <input id="leave-custom-reason" type="text" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-amber-500 placeholder-slate-500" placeholder="Or type custom details here...">
+                    </div>
+                </div>
+
+                <!-- Action Button -->
+                <button onclick="generateAIContent()" id="generate-btn" class="w-full mt-6 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-slate-950 font-bold py-4 rounded-xl shadow-lg shadow-orange-500/10 hover:shadow-orange-500/20 active:scale-[0.99] transition-all flex items-center justify-center gap-2 text-base cursor-pointer">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Generate Instantly
+                </button>
+            </div>
+
+            <!-- Right Side: Output Results -->
+            <div class="bg-slate-800/20 border border-slate-800/80 rounded-2xl p-6 shadow-xl flex flex-col h-full min-h-[340px]">
+                <div class="flex justify-between items-center mb-4">
+                    <h3 class="text-lg font-bold flex items-center gap-2 text-slate-300">
+                        <i class="fa-solid fa-star text-amber-400 text-sm"></i> AI Generated Result
+                    </h3>
+                    <button onclick="copyToClipboard()" id="copy-btn" class="text-xs bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-lg text-slate-300 hover:text-white flex items-center gap-1.5 transition-all cursor-pointer hidden">
+                        <i class="fa-regular fa-copy"></i> Copy
+                    </button>
+                </div>
+
+                <!-- Text Output Container -->
+                <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex-grow flex items-center justify-center min-h-[220px]">
+                    <!-- Placeholder State -->
+                    <div id="output-placeholder" class="text-center text-slate-500 space-y-2">
+                        <i class="fa-solid fa-robot text-3xl opacity-40 block mx-auto mb-1"></i>
+                        <p class="text-xs uppercase tracking-wider font-semibold">Ready to generate</p>
+                        <p class="text-xs max-w-[240px]">Your optimized content will appear right here instantly.</p>
+                    </div>
+
+                    <!-- Loader State (Hidden) -->
+                    <div id="output-loader" class="text-center text-amber-400 space-y-3 hidden">
+                        <i class="fa-solid fa-circle-notch text-3xl animate-spin block mx-auto"></i>
+                        <p class="text-xs font-medium tracking-wide text-slate-400">AI is writing your content...</p>
+                    </div>
+
+                    <!-- Actual Text Output Area (Hidden) -->
+                    <div id="output-text" class="w-full h-full text-slate-200 text-sm leading-relaxed text-left whitespace-pre-wrap hidden select-all"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Ad Placeholder Section (For Monetization Setup Later) -->
+        <div class="mt-12 bg-slate-800/20 border border-dashed border-slate-800 rounded-xl p-4 text-center text-xs text-slate-600 tracking-wider uppercase">
+            Sponsored Advertisement Slot (Google AdSense)
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800/60 bg-slate-950/40 py-6 text-center text-xs text-slate-500">
+        <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <p>&copy; 2026 Instant.AI. All rights reserved. Built for speed.</p>
+            <div class="flex gap-4">
+                <a href="#" class="hover:text-slate-300 transition-colors">Privacy Policy</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Terms of Service</a>
+                <a href="#" class="hover:text-slate-300 transition-colors">Report Bug</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Frontend JavaScript Logic -->
+    <script>
+        let currentTool = 'bio';
+
+        function switchTool(toolName) {
+            currentTool = toolName;
+            
+            // 1. Reset all tab buttons classes
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.className = "tab-btn py-3 rounded-lg text-sm font-semibold text-slate-400 hover:text-white flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer";
+            });
+
+            // 2. Active clicked tab style
+            const activeTab = document.getElementById(`tab-${toolName}`);
+            if(toolName === 'bio') activeTab.className = "tab-btn py-3 rounded-lg text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer bg-amber-500 text-slate-950 shadow-lg font-bold";
+            if(toolName === 'resume') activeTab.className = "tab-btn py-3 rounded-lg text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer bg-blue-500 text-slate-950 shadow-lg font-bold";
+            if(toolName === 'leave') activeTab.className = "tab-btn py-3 rounded-lg text-sm font-semibold flex flex-col sm:flex-row items-center justify-center gap-2 transition-all cursor-pointer bg-emerald-500 text-slate-950 shadow-lg font-bold";
+
+            // 3. Toggle form input visibility
+            document.querySelectorAll('.tool-input-group').forEach(group => group.classList.add('hidden'));
+            document.getElementById(`tool-${toolName}-inputs`).classList.remove('hidden');
+
+            // 4. Reset Output Box to default placeholder
+            resetOutput();
+        }
+
+        function resetOutput() {
+            document.getElementById('output-placeholder').classList.remove('hidden');
+            document.getElementById('output-loader').classList.add('hidden');
+            document.getElementById('output-text').classList.add('hidden');
+            document.getElementById('copy-btn').classList.add('hidden');
+        }
+
+        // ========== REAL AI CONTENT GENERATION ==========
+        async function generateAIContent() {
+            const placeholder = document.getElementById('output-placeholder');
+            const loader = document.getElementById('output-loader');
+            const outputText = document.getElementById('output-text');
+            const copyBtn = document.getElementById('copy-btn');
+            const generateBtn = document.getElementById('generate-btn');
+
+            // 1. Collect user input based on current tool
+            let finalPrompt = "";
+            if (currentTool === 'bio') {
+                const keywords = document.getElementById('bio-keywords').value;
+                const tone = document.getElementById('bio-tone').value;
+                if(!keywords) { alert("Please enter some keywords!"); return; }
+                finalPrompt = `Write 2 creative Instagram bios based on these keywords: "${keywords}". The tone should be ${tone}. Use relevant emojis and proper line breaks. Do not include any introductory text, just give the bios.`;
+            } 
+            else if (currentTool === 'resume') {
+                const role = document.getElementById('resume-role').value;
+                const text = document.getElementById('resume-text').value;
+                if(!role || !text) { alert("Please fill all fields!"); return; }
+                finalPrompt = `You are an expert ATS resume optimizer. Rewrite this weak resume bullet point: "${text}" for a "${role}" position. Make it impactful using action verbs and data-driven phrasing. Give only one best optimized line.`;
+            } 
+            else if (currentTool === 'leave') {
+                const reasonSelect = document.getElementById('leave-reason').value;
+                const customReason = document.getElementById('leave-custom-reason').value;
+                const finalReason = customReason || reasonSelect;
+                const fromDate = document.getElementById('leave-from').value;
+                const toDate = document.getElementById('leave-to').value;
+                
+                finalPrompt = `Write a professional leave letter application. Reason: ${finalReason}. Duration: From ${fromDate} to ${toDate}. Keep placeholders like [Your Name] for the user to fill later. Do not add any conversational text before or after the letter.`;
+            }
+
+            // Show Loader UI
+            placeholder.classList.add('hidden');
+            outputText.classList.add('hidden');
+            copyBtn.classList.add('hidden');
+            loader.classList.remove('hidden');
+            generateBtn.disabled = true;
+            generateBtn.style.opacity = '0.6';
+
+            try {
+                // 2. Call our own backend API
+                const response = await fetch('/api/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt: finalPrompt })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    // 3. Show real AI response on screen
+                    loader.classList.add('hidden');
+                    outputText.classList.remove('hidden');
+                    copyBtn.classList.remove('hidden');
+                    outputText.innerText = data.result;
+                } else {
+                    throw new Error(data.error || 'Something went wrong');
+                }
+            } catch (error) {
+                loader.classList.add('hidden');
+                placeholder.classList.remove('hidden');
+                alert("Error: " + error.message);
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.style.opacity = '1';
+            }
+        }
+
+        function copyToClipboard() {
+            const textToCopy = document.getElementById('output-text').innerText;
+            navigator.clipboard.writeText(textToCopy);
+            
+            const copyBtn = document.getElementById('copy-btn');
+            copyBtn.innerHTML = `<i class="fa-solid fa-check text-emerald-400"></i> Copied!`;
+            setTimeout(() => {
+                copyBtn.innerHTML = `<i class="fa-regular fa-copy"></i> Copy`;
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
