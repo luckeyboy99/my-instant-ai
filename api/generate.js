@@ -13,16 +13,16 @@ export default async function handler(req, res) {
 
     if (!prompt) return res.status(400).json({ error: 'Prompt is required' });
 
-    const response = await fetch('https://api.anthropic.com/v1/messages', {
+    const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-api-key': process.env.ANTHROPIC_API_KEY,  // safe! env variable
-        'anthropic-version': '2023-06-01'
+        'Authorization': `Bearer ${process.env.GROQ_API_KEY}`
       },
       body: JSON.stringify({
-        model: 'claude-haiku-4-5-20251001', // fastest + cheapest model
+        model: 'llama3-8b-8192',
         max_tokens: 1024,
+        temperature: 0.7,
         messages: [{ role: 'user', content: prompt }]
       })
     });
@@ -30,10 +30,10 @@ export default async function handler(req, res) {
     const data = await response.json();
 
     if (!response.ok) {
-      return res.status(response.status).json({ error: data.error?.message || 'API error' });
+      return res.status(response.status).json({ error: data.error?.message || 'Groq API error' });
     }
 
-    const text = data.content?.[0]?.text || '';
+    const text = data.choices?.[0]?.message?.content || '';
     return res.status(200).json({ result: text });
 
   } catch (err) {
